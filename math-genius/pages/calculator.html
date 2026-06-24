@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator — Math Genius Offline</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text y='.9em' font-size='72' x='12'>🧮</text></svg>" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="nav-brand">
+        <div class="nav-logo">🧮</div>
+        <span class="nav-title">Math Genius</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"           class="nav-link"><span class="nav-icon">🏠</span>Home</a></li>
+        <li><a href="calculator.html"         class="nav-link"><span class="nav-icon">🔢</span>Calculator</a></li>
+        <li><a href="history.html"            class="nav-link"><span class="nav-icon">📋</span>History</a></li>
+        <li><a href="favorites.html"          class="nav-link"><span class="nav-icon">⭐</span>Favorites</a></li>
+        <li><a href="settings.html"           class="nav-link"><span class="nav-icon">⚙️</span>Settings</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" title="Toggle theme">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container">
+      <div style="max-width:540px;margin:0 auto;">
+
+        <!-- Header -->
+        <div class="section-header animate-fadeInUp mb-24">
+          <h1 class="section-title" style="font-size:1.4rem;">🔢 Scientific Calculator</h1>
+          <div class="flex gap-8">
+            <button class="btn btn-icon" id="histBtn" title="History">📋</button>
+            <button class="btn btn-icon" id="clearHistCalcBtn" title="Clear history">🗑️</button>
+          </div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="calculator-container animate-scaleIn" id="calcContainer">
+
+          <!-- Display -->
+          <div class="calc-display">
+            <div class="calc-expression" id="calcExpr"></div>
+            <div class="calc-result"     id="calcResult">0</div>
+          </div>
+
+          <!-- Mode bar -->
+          <div class="calc-mode-bar">
+            <button class="mode-chip active" data-mode="deg">DEG</button>
+            <button class="mode-chip"        data-mode="rad">RAD</button>
+            <button class="mode-chip"        data-mode="grad">GRAD</button>
+          </div>
+
+          <!-- Buttons -->
+          <div class="calc-buttons">
+
+            <!-- Memory row -->
+            <div class="calc-row calc-row-5">
+              <button class="calc-btn fn" data-action="mc">MC</button>
+              <button class="calc-btn fn" data-action="mr">MR</button>
+              <button class="calc-btn fn" data-action="ms">MS</button>
+              <button class="calc-btn fn" data-action="madd">M+</button>
+              <button class="calc-btn special" data-action="percent">%</button>
+            </div>
+
+            <!-- Scientific row 1 -->
+            <div class="calc-row calc-row-5">
+              <button class="calc-btn fn" data-fn="sin">sin</button>
+              <button class="calc-btn fn" data-fn="cos">cos</button>
+              <button class="calc-btn fn" data-fn="tan">tan</button>
+              <button class="calc-btn fn" data-fn="log">log</button>
+              <button class="calc-btn fn" data-fn="ln">ln</button>
+            </div>
+
+            <!-- Scientific row 2 -->
+            <div class="calc-row calc-row-5">
+              <button class="calc-btn fn" data-fn="asin">sin⁻¹</button>
+              <button class="calc-btn fn" data-fn="acos">cos⁻¹</button>
+              <button class="calc-btn fn" data-fn="atan">tan⁻¹</button>
+              <button class="calc-btn fn" data-fn="sqrt">√</button>
+              <button class="calc-btn fn" data-fn="cbrt">∛</button>
+            </div>
+
+            <!-- Scientific row 3 -->
+            <div class="calc-row calc-row-5">
+              <button class="calc-btn special" data-action="square">x²</button>
+              <button class="calc-btn special" data-value="**">xʸ</button>
+              <button class="calc-btn special" data-action="reciprocal">1/x</button>
+              <button class="calc-btn special" data-value="Math.PI">π</button>
+              <button class="calc-btn special" data-value="Math.E">e</button>
+            </div>
+
+            <!-- Divider -->
+            <div class="divider" style="margin:4px 0;"></div>
+
+            <!-- Row: AC CE ( ) / -->
+            <div class="calc-row calc-row-5">
+              <button class="calc-btn clear"    data-action="clear">AC</button>
+              <button class="calc-btn clear"    data-action="clearEntry">CE</button>
+              <button class="calc-btn num"      data-value="(">(</button>
+              <button class="calc-btn num"      data-value=")">)</button>
+              <button class="calc-btn op"       data-value="/">÷</button>
+            </div>
+
+            <!-- 7 8 9 * -->
+            <div class="calc-row calc-row-4">
+              <button class="calc-btn num"  data-value="7">7</button>
+              <button class="calc-btn num"  data-value="8">8</button>
+              <button class="calc-btn num"  data-value="9">9</button>
+              <button class="calc-btn op"   data-value="*">×</button>
+            </div>
+
+            <!-- 4 5 6 - -->
+            <div class="calc-row calc-row-4">
+              <button class="calc-btn num"  data-value="4">4</button>
+              <button class="calc-btn num"  data-value="5">5</button>
+              <button class="calc-btn num"  data-value="6">6</button>
+              <button class="calc-btn op"   data-value="-">−</button>
+            </div>
+
+            <!-- 1 2 3 + -->
+            <div class="calc-row calc-row-4">
+              <button class="calc-btn num"  data-value="1">1</button>
+              <button class="calc-btn num"  data-value="2">2</button>
+              <button class="calc-btn num"  data-value="3">3</button>
+              <button class="calc-btn op"   data-value="+">+</button>
+            </div>
+
+            <!-- +/- 0 . = -->
+            <div class="calc-row calc-row-4">
+              <button class="calc-btn special" data-action="toggleSign">+/−</button>
+              <button class="calc-btn num"      data-value="0">0</button>
+              <button class="calc-btn num"      data-value=".">.</button>
+              <button class="calc-btn equals"   data-action="equals">=</button>
+            </div>
+
+            <!-- Backspace -->
+            <div class="calc-row" style="grid-template-columns:1fr;">
+              <button class="calc-btn op" data-action="backspace" style="height:42px;font-size:1rem;">⌫ Backspace</button>
+            </div>
+
+          </div>
+        </div><!-- /calculator-container -->
+
+        <!-- Keyboard hints -->
+        <div class="glass-card animate-fadeInUp delay-300" style="padding:16px;margin-top:16px;text-align:center;">
+          <p class="text-muted text-sm">⌨️ Keyboard shortcuts: <strong>Enter</strong>=Solve · <strong>Esc</strong>=Clear · <strong>Backspace</strong>=Delete</p>
+        </div>
+
+        <!-- Recent calc history panel -->
+        <div class="glass-card animate-fadeInUp delay-400" style="padding:20px;margin-top:16px;" id="calcHistPanel">
+          <div class="section-header mb-12">
+            <h3 class="section-title" style="font-size:1rem;">Recent (Calculator)</h3>
+            <button class="btn btn-secondary" style="font-size:0.75rem;" id="clearHistCalcBtn2">🗑 Clear</button>
+          </div>
+          <div class="history-list" id="calcHistList">
+            <div class="empty-state" style="padding:30px 0">
+              <div class="empty-icon" style="font-size:40px">📭</div>
+              <div class="empty-title">No history yet</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/solver.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/calculator.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/calc-page.js"></script>
+</body>
+</html>

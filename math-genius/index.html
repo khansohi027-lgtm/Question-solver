@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Math Genius Offline — solve any math problem without internet" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>Math Genius Offline</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text y='.9em' font-size='72' x='12'>🧮</text></svg>" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">🧮</div>
+        <span class="nav-title">Math Genius</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"              class="nav-link"><span class="nav-icon">🏠</span>Home</a></li>
+        <li><a href="pages/calculator.html"   class="nav-link"><span class="nav-icon">🔢</span>Calculator</a></li>
+        <li><a href="pages/history.html"      class="nav-link"><span class="nav-icon">📋</span>History</a></li>
+        <li><a href="pages/favorites.html"    class="nav-link"><span class="nav-icon">⭐</span>Favorites</a></li>
+        <li><a href="pages/settings.html"     class="nav-link"><span class="nav-icon">⚙️</span>Settings</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" title="Toggle theme (Ctrl+D)">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- Hero -->
+      <section class="hero animate-fadeInUp">
+        <div class="hero-logo logo-orbit">🧮</div>
+        <h1 class="hero-title">Math Genius Offline</h1>
+        <p class="hero-subtitle">Solve any math problem — arithmetic, algebra, geometry, trigonometry & more</p>
+      </section>
+
+      <!-- Math Input -->
+      <section class="math-input-section animate-fadeInUp delay-200">
+        <div class="math-input-wrapper">
+          <div class="math-input-label">Enter any mathematical expression</div>
+          <textarea id="mathInput" class="math-input" rows="2"
+            placeholder="e.g.  2^10 + sin(45)   or   2x + 6 = 0   or   3/4 + 1/2"
+            spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+          <div class="math-input-actions">
+            <div class="input-chips">
+              <span class="chip" data-insert="sin(">sin(</span>
+              <span class="chip" data-insert="cos(">cos(</span>
+              <span class="chip" data-insert="tan(">tan(</span>
+              <span class="chip" data-insert="sqrt(">√(</span>
+              <span class="chip" data-insert="log(">log(</span>
+              <span class="chip" data-insert="ln(">ln(</span>
+              <span class="chip" data-insert="π">π</span>
+              <span class="chip" data-insert="e">e</span>
+              <span class="chip" data-insert="^2">x²</span>
+              <span class="chip" data-insert="^">^</span>
+            </div>
+            <div class="flex gap-8">
+              <button class="btn btn-secondary" id="clearInputBtn" title="Clear">✕ Clear</button>
+              <button class="btn btn-primary" id="solveBtn">
+                <span>⚡</span> Solve
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <div class="result-card" id="resultCard">
+        <div class="result-header">
+          <span class="result-label">Result</span>
+          <div class="result-actions">
+            <button class="btn btn-icon" id="copyResultBtn" title="Copy answer">📋</button>
+            <button class="btn btn-icon" id="favResultBtn"  title="Save to favorites">⭐</button>
+            <button class="btn btn-icon" id="exportResultBtn" title="Export">📤</button>
+          </div>
+        </div>
+        <div class="result-expression" id="resultExpr"></div>
+        <div class="result-value"      id="resultValue"></div>
+        <div class="result-steps" id="resultSteps"></div>
+      </div>
+
+      <!-- Quick Access -->
+      <section class="animate-fadeInUp delay-300">
+        <div class="section-header">
+          <h2 class="section-title">Quick Access</h2>
+        </div>
+        <div class="quick-grid" id="quickGrid">
+          <a href="pages/calculator.html" class="quick-card card-lift">
+            <div class="quick-card-icon" style="background:rgba(99,102,241,0.12);">🔢</div>
+            <span class="quick-card-label">Calculator</span>
+          </a>
+          <div class="quick-card card-lift" data-solver="algebra">
+            <div class="quick-card-icon" style="background:rgba(139,92,246,0.12);">🔡</div>
+            <span class="quick-card-label">Algebra</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="geometry">
+            <div class="quick-card-icon" style="background:rgba(6,182,212,0.12);">📐</div>
+            <span class="quick-card-label">Geometry</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="trig">
+            <div class="quick-card-icon" style="background:rgba(245,158,11,0.12);">📊</div>
+            <span class="quick-card-label">Trig</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="stats">
+            <div class="quick-card-icon" style="background:rgba(16,185,129,0.12);">📈</div>
+            <span class="quick-card-label">Statistics</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="matrix">
+            <div class="quick-card-icon" style="background:rgba(239,68,68,0.12);">🔲</div>
+            <span class="quick-card-label">Matrix</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="fractions">
+            <div class="quick-card-icon" style="background:rgba(99,102,241,0.12);">½</div>
+            <span class="quick-card-label">Fractions</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="percentage">
+            <div class="quick-card-icon" style="background:rgba(245,158,11,0.12);">%</div>
+            <span class="quick-card-label">Percent</span>
+          </div>
+          <div class="quick-card card-lift" data-solver="converter">
+            <div class="quick-card-icon" style="background:rgba(6,182,212,0.12);">🔄</div>
+            <span class="quick-card-label">Converter</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solver Panels -->
+      <section id="solverSection" class="hidden animate-fadeInUp">
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <div class="solver-tabs" id="solverTabs">
+            <button class="solver-tab active" data-tab="algebra">Algebra</button>
+            <button class="solver-tab" data-tab="geometry">Geometry</button>
+            <button class="solver-tab" data-tab="trig">Trigonometry</button>
+            <button class="solver-tab" data-tab="stats">Statistics</button>
+            <button class="solver-tab" data-tab="matrix">Matrix</button>
+            <button class="solver-tab" data-tab="fractions">Fractions</button>
+            <button class="solver-tab" data-tab="percentage">Percentage</button>
+            <button class="solver-tab" data-tab="converter">Converter</button>
+          </div>
+          <!-- All solver panel HTML -->
+          <div id="panels"></div>
+        </div>
+      </section>
+
+      <!-- Recent History -->
+      <section class="animate-fadeInUp delay-400">
+        <div class="section-header">
+          <h2 class="section-title">Recent Calculations</h2>
+          <a href="pages/history.html" class="btn btn-secondary text-sm">View All →</a>
+        </div>
+        <div class="history-list" id="recentHistory">
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <div class="empty-title">No calculations yet</div>
+            <div class="empty-desc">Start solving math problems above</div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
