@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favorites — Math Genius Offline</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text y='.9em' font-size='72' x='12'>🧮</text></svg>" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="nav-brand">
+        <div class="nav-logo">🧮</div>
+        <span class="nav-title">Math Genius</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"         class="nav-link"><span class="nav-icon">🏠</span>Home</a></li>
+        <li><a href="calculator.html"       class="nav-link"><span class="nav-icon">🔢</span>Calculator</a></li>
+        <li><a href="history.html"          class="nav-link"><span class="nav-icon">📋</span>History</a></li>
+        <li><a href="favorites.html"        class="nav-link"><span class="nav-icon">⭐</span>Favorites</a></li>
+        <li><a href="settings.html"         class="nav-link"><span class="nav-icon">⚙️</span>Settings</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" title="Toggle theme">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- Header -->
+      <div class="section-header animate-fadeInUp mb-24">
+        <h1 class="section-title" style="font-size:1.4rem;">⭐ Favorites</h1>
+        <div class="flex gap-8">
+          <button class="btn btn-secondary" id="exportFavsBtn">📤 Export</button>
+          <button class="btn btn-danger"    id="clearFavsBtn">🗑 Clear All</button>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="animate-fadeInUp delay-100" style="margin-bottom:16px;">
+        <input id="favSearch" class="input-field" placeholder="🔍  Search favorites..." />
+      </div>
+
+      <!-- Count badge -->
+      <div class="animate-fadeInUp delay-200" style="margin-bottom:16px;">
+        <span class="badge badge-primary" id="favCount">0 saved</span>
+      </div>
+
+      <!-- List -->
+      <div class="history-list animate-fadeInUp delay-300" id="favsList"></div>
+
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/solver.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/favorites-page.js"></script>
+</body>
+</html>

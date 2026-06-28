@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Math Genius Offline</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text y='.9em' font-size='72' x='12'>🧮</text></svg>" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="nav-brand">
+        <div class="nav-logo">🧮</div>
+        <span class="nav-title">Math Genius</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"         class="nav-link"><span class="nav-icon">🏠</span>Home</a></li>
+        <li><a href="calculator.html"       class="nav-link"><span class="nav-icon">🔢</span>Calculator</a></li>
+        <li><a href="history.html"          class="nav-link"><span class="nav-icon">📋</span>History</a></li>
+        <li><a href="favorites.html"        class="nav-link"><span class="nav-icon">⭐</span>Favorites</a></li>
+        <li><a href="settings.html"         class="nav-link"><span class="nav-icon">⚙️</span>Settings</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" title="Toggle theme">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container" style="max-width:680px;">
+
+      <h1 class="section-title animate-fadeInUp mb-24" style="font-size:1.4rem;">⚙️ Settings</h1>
+
+      <!-- Appearance -->
+      <div class="settings-group animate-fadeInUp delay-100">
+        <div class="settings-group-header">🎨 Appearance</div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Theme</div>
+            <div class="settings-label-desc">Switch between light and dark mode</div>
+          </div>
+          <div class="flex gap-8">
+            <button class="solver-tab" id="themeLight">☀️ Light</button>
+            <button class="solver-tab" id="themeDark">🌙 Dark</button>
+          </div>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Font Size</div>
+            <div class="settings-label-desc">Base font size: <strong id="fontSizeLabel">16</strong>px</div>
+          </div>
+          <input type="range" class="range-slider" id="fontSizeSlider" min="12" max="22" step="1" value="16" />
+        </div>
+      </div>
+
+      <!-- Calculator -->
+      <div class="settings-group animate-fadeInUp delay-200">
+        <div class="settings-group-header">🔢 Calculator</div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Angle Mode</div>
+            <div class="settings-label-desc">Default unit for trigonometric functions</div>
+          </div>
+          <select id="angleMode" class="select-input">
+            <option value="deg">Degrees</option>
+            <option value="rad">Radians</option>
+            <option value="grad">Gradians</option>
+          </select>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Number Notation</div>
+            <div class="settings-label-desc">How large/small numbers are displayed</div>
+          </div>
+          <select id="notation" class="select-input">
+            <option value="auto">Auto</option>
+            <option value="fixed">Fixed Decimal</option>
+            <option value="sci">Scientific</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- History & Data -->
+      <div class="settings-group animate-fadeInUp delay-300">
+        <div class="settings-group-header">💾 History & Data</div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Save History</div>
+            <div class="settings-label-desc">Automatically save calculations to history</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="saveHistory" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Show Solution Steps</div>
+            <div class="settings-label-desc">Display step-by-step breakdowns</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="showSteps" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Storage Used</div>
+            <div class="settings-label-desc" id="storageInfo">Calculating…</div>
+          </div>
+          <button class="btn btn-secondary" id="exportDataBtn">📤 Export All</button>
+        </div>
+
+      </div>
+
+      <!-- Danger zone -->
+      <div class="settings-group animate-fadeInUp delay-400">
+        <div class="settings-group-header" style="color:var(--accent-danger);">⚠️ Data Management</div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Clear History</div>
+            <div class="settings-label-desc" id="histCount">0 calculations stored</div>
+          </div>
+          <button class="btn btn-danger" id="clearHistBtn">🗑 Clear</button>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Clear Favorites</div>
+            <div class="settings-label-desc" id="favCount">0 favorites saved</div>
+          </div>
+          <button class="btn btn-danger" id="clearFavBtn">🗑 Clear</button>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Reset All Settings</div>
+            <div class="settings-label-desc">Restore defaults (does not delete history)</div>
+          </div>
+          <button class="btn btn-danger" id="resetSettingsBtn">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="settings-group animate-fadeInUp delay-500">
+        <div class="settings-group-header">ℹ️ About</div>
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Math Genius Offline</div>
+            <div class="settings-label-desc">Version 1.0.0 — Works completely offline</div>
+          </div>
+          <span class="badge badge-success">Offline ✓</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-label">
+            <div class="settings-label-title">Keyboard Shortcuts</div>
+            <div class="settings-label-desc">Ctrl+/ = Focus input &nbsp;|&nbsp; Ctrl+D = Toggle theme &nbsp;|&nbsp; Enter = Solve &nbsp;|&nbsp; Esc = Clear</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/solver.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/settings-page.js"></script>
+</body>
+</html>
